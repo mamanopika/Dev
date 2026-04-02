@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nebula Search</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  color:#fff;
+}.logo{ font-size:64px; font-weight:700; background:linear-gradient(90deg,#38bdf8,#818cf8,#c084fc); -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation: glow 3s infinite alternate; }
+
+@keyframes glow{ from{filter:brightness(1)} to{filter:brightness(1.5)} }
+
+.search-box{ margin-top:30px; width:500px; max-width:90%; position:relative; }
+
+input{ width:100%; padding:15px 20px; border-radius:30px; border:none; outline:none; font-size:16px; box-shadow:0 0 20px rgba(0,0,0,0.3); }
+
+.suggestions{ position:absolute; top:60px; width:100%; background:#1e293b; border-radius:10px; overflow:hidden; display:none; }
+
+.suggestions div{ padding:10px; cursor:pointer; }
+
+.suggestions div:hover{ background:#334155; }
+
+.buttons{ margin-top:20px; }
+
+button{ padding:10px 20px; border:none; border-radius:20px; background:#6366f1; color:white; cursor:pointer; margin:5px; transition:0.3s; }
+
+button:hover{ transform:scale(1.05); }
+
+.footer{ position:absolute; bottom:20px; font-size:12px; opacity:0.6; } </style>
+
+</head>
+<body><div class="logo">Nebula</div><div class="search-box">
+  <input id="search" placeholder="Pesquisar ou digitar URL" oninput="sugerir()">
+  <div class="suggestions" id="sugestoes"></div>
+</div><div class="buttons">
+  <button onclick="buscar()">Buscar</button>
+  <button onclick="modoAnonimo()">Modo Anônimo</button>
+</div><div class="footer">Powered by Nilton DEV 🚀</div><script>
+const sugestoesFake = [
+  'tiktok.com',
+  'youtube.com',
+  'github.com',
+  'netflix.com',
+  'chat.openai.com'
+];
+
+function sugerir(){
+  const val = search.value.toLowerCase();
+  const box = document.getElementById('sugestoes');
+
+  if(!val){ box.style.display='none'; return; }
+
+  box.innerHTML='';
+
+  sugestoesFake
+    .filter(s=>s.includes(val))
+    .forEach(s=>{
+      const div=document.createElement('div');
+      div.innerText=s;
+      div.onclick=()=>{search.value=s;buscar();};
+      box.appendChild(div);
+    });
+
+  box.style.display='block';
+}
+
+function buscar(){
+  let q = search.value;
+
+  if(!q.startsWith('http')){
+    q = 'https://www.google.com/search?q=' + q;
+  }
+
+  window.location.href = 'browser.html?url=' + encodeURIComponent(q);
+}
+
+function modoAnonimo(){
+  alert('Modo anônimo ativado 😎 (simulado)');
+}
+</script></body>
+</html>
